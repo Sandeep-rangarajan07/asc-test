@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>📚 24SDP49 - Full Practice (50 Qs/Unit)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f0f4f8;
+            color: #1e293b;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .app-container {
+            max-width: 860px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            padding: 24px 20px 32px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #0f172a;
+            border-bottom: 3px solid #e2e8f0;
+            padding-bottom: 14px;
+            margin-bottom: 22px;
+            flex-wrap: wrap;
+        }
+        h1 small {
+            font-size: 0.75rem;
+            font-weight: 500;
+            background: #eef2ff;
+            color: #4f46e5;
+            padding: 2px 12px;
+            border-radius: 20px;
+            margin-left: auto;
+        }
+        .unit-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+        .unit-btn {
+            flex: 1 0 auto;
+            min-width: 56px;
+            padding: 10px 8px;
+            border: 2px solid #e2e8f0;
+            border-radius: 40px;
+            background: #f8fafc;
+            font-weight: 600;
+            font-size: 0.75rem;
+            color: #475569;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            touch-action: manipulation;
+            line-height: 1.3;
+        }
+        .unit-btn.active {
+            background: #4f46e5;
+            border-color: #4f46e5;
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+        .unit-btn:active {
+            transform: scale(0.96);
+        }
+        .meta-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: #f8fafc;
+            padding: 12px 16px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            gap: 8px;
+        }
+        .meta-bar span {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #334155;
+        }
+        .meta-bar .badge {
+            background: #e2e8f0;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .reset-btn {
+            background: none;
+            border: none;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            padding: 6px 14px;
+            border-radius: 30px;
+            transition: 0.2s;
+            touch-action: manipulation;
+        }
+        .reset-btn:hover {
+            background: #e2e8f0;
+        }
+        .question-block {
+            background: #ffffff;
+            border: 1px solid #e9edf2;
+            border-radius: 18px;
+            padding: 18px 18px 14px;
+            margin-bottom: 16px;
+            transition: 0.15s;
+        }
+        .question-block.correct {
+            border-left: 6px solid #22c55e;
+            background: #f0fdf4;
+        }
+        .question-block.wrong {
+            border-left: 6px solid #ef4444;
+            background: #fef2f2;
+        }
+        .q-header {
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .q-num {
+            font-weight: 700;
+            color: #4f46e5;
+            background: #eef2ff;
+            padding: 0 12px;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            line-height: 26px;
+            white-space: nowrap;
+        }
+        .q-text {
+            font-weight: 500;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #0f172a;
+            flex: 1;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .opt-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #e9edf2;
+            background: #fafcff;
+            cursor: pointer;
+            transition: 0.15s;
+            font-size: 0.9rem;
+            touch-action: manipulation;
+        }
+        .opt-label:active {
+            background: #eef2ff;
+        }
+        .opt-label input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #4f46e5;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .opt-label .opt-letter {
+            font-weight: 700;
+            color: #64748b;
+            min-width: 22px;
+        }
+        .opt-label.selected {
+            border-color: #4f46e5;
+            background: #eef2ff;
+        }
+        .opt-label.correct-answer {
+            border-color: #22c55e;
+            background: #dcfce7;
+        }
+        .opt-label.wrong-answer {
+            border-color: #ef4444;
+            background: #fee2e2;
+        }
+        .opt-label.disabled {
+            opacity: 0.7;
+            cursor: default;
+        }
+        .opt-label.disabled:active {
+            background: #fafcff;
+        }
+        .answer-reveal {
+            margin-top: 10px;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            display: none;
+        }
+        .answer-reveal.show {
+            display: block;
+        }
+        .answer-reveal.correct {
+            background: #dcfce7;
+            color: #166534;
+        }
+        .answer-reveal.wrong {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .submit-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 2px solid #e9edf2;
+        }
+        .primary-btn {
+            background: #4f46e5;
+            border: none;
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 40px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.2s;
+            touch-action: manipulation;
+            flex: 1 1 auto;
+            min-width: 140px;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+        }
+        .primary-btn:active {
+            transform: scale(0.96);
+        }
+        .primary-btn.secondary {
+            background: #e2e8f0;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        .score-card {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 20px 24px;
+            margin-top: 24px;
+            text-align: center;
+            display: none;
+        }
+        .score-card.show {
+            display: block;
+            animation: fadeUp 0.35s ease;
+        }
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .score-card .score-big {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+        .score-card .score-big span {
+            color: #4f46e5;
+        }
+        .score-card .sub {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-top: 4px;
+        }
+        .score-card .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-top: 14px;
+            font-size: 0.9rem;
+        }
+        .score-card .detail-grid div {
+            background: #fff;
+            padding: 8px 4px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        .status-msg {
+            text-align: center;
+            margin-top: 14px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #475569;
+        }
+        .footer-note {
+            margin-top: 18px;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            text-align: center;
+            border-top: 1px solid #e9edf2;
+            padding-top: 16px;
+        }
+        @media (max-width: 480px) {
+            .app-container {
+                padding: 16px 12px;
+            }
+            h1 {
+                font-size: 1.25rem;
+            }
+            .q-text {
+                font-size: 0.88rem;
+            }
+            .opt-label {
+                font-size: 0.82rem;
+                padding: 6px 10px;
+            }
+            .primary-btn {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+                min-width: 100px;
+            }
+            .score-card .score-big {
+                font-size: 2.4rem;
+            }
+            .unit-btn {
+                font-size: 0.7rem;
+                padding: 6px 4px;
+                min-width: 44px;
+            }
+        }
+        .hidden {
+            display: none !important;
+        }
+        .progress-ring {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #475569;
+            margin-bottom: 16px;
+        }
+        .progress-ring .bar {
+            width: 100px;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-ring .bar .fill {
+            height: 100%;
+            background: #4f46e5;
+            border-radius: 10px;
+            transition: width 0.3s;
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="app">
+        <h1>
+            📘 24SDP49 Full Practice
+            <small>50 Qs / Unit</small>
+        </h1>
+
+        <div class="unit-selector" id="unitSelector">
+            <button class="unit-btn active" data-unit="0">📅 Unit 1<br><small>Time & Work</small></button>
+            <button class="unit-btn" data-unit="1">🔢 Unit 2<br><small>Permutation & Prob.</small></button>
+            <button class="unit-btn" data-unit="2">💰 Unit 3<br><small>Interest</small></button>
+            <button class="unit-btn" data-unit="3">🧠 Unit 4<br><small>Logical Reasoning</small></button>
+            <button class="unit-btn" data-unit="4">📝 Unit 5<br><small>Verbal Ability</small></button>
+        </div>
+
+        <div class="meta-bar">
+            <span id="unitLabel">Unit 1 — Time and Work</span>
+            <span class="badge" id="qCount">50 Questions</span>
+            <button class="reset-btn" id="resetBtn">⟳ Reset Test</button>
+        </div>
+
+        <div class="progress-ring" id="progressRing">
+            <span>Progress</span>
+            <div class="bar"><div class="fill" id="progressFill"></div></div>
+            <span id="progressText">0/50</span>
+        </div>
+
+        <div id="questionsContainer"></div>
+
+        <div class="submit-area" id="submitArea">
+            <button class="primary-btn" id="submitBtn">✅ Check Answers</button>
+            <button class="primary-btn secondary hidden" id="retryBtn">🔄 Try Again</button>
+        </div>
+
+        <div class="score-card" id="scoreCard">
+            <div class="score-big"><span id="scoreNum">0</span> / <span id="scoreTotal">50</span></div>
+            <div class="sub" id="scoreMsg">Keep practising!</div>
+            <div class="detail-grid">
+                <div style="color:#22c55e;">✅ <span id="correctCount">0</span></div>
+                <div style="color:#ef4444;">❌ <span id="wrongCount">0</span></div>
+                <div style="color:#64748b;">📊 <span id="percentScore">0%</span></div>
+            </div>
+        </div>
+
+        <div class="status-msg" id="statusMsg">Select an answer for each question, then check.</div>
+        <div class="footer-note">All 50 questions per unit (30 Class Work + 20 Practice) · Unlimited retries</div>
+    </div>
+
+    <script>
+        // ============================================================
+        // FULL DATA: 5 UNITS × 50 QUESTIONS (CW 1-30, Prac 31-50)
+        // ============================================================
+        const UNITS = [
+            // ---------- UNIT 1: TIME AND WORK ----------
+            {
+                name: 'Time and Work',
+                short: 'Unit 1',
+                questions: [
+                    // Class Work Q1-Q30
+                    { q: '[CW 1] Ayesha can complete a piece of work in 10 days. Amita can complete the same in 15 days. If both work together, in how many days?',
+                        o: ['25 days', '15 days', '10 days', '6 days'], a: 3 },
+                    { q: '[CW 2] X can do a work in 30 days, Y in 20 days, Z in 24 days. In how many days will they all do it together?',
+                        o: ['4 days', '5 days', '8 days', '6 days'], a: 2 },
+                    { q: '[CW 3] A and B together can complete a work in 15 days and B alone in 20 days. In how many days can A alone complete the work?',
+                        o: ['60 days', '35 days', '30 days', '40 days'], a: 0 },
+                    { q: '[CW 4] Amruta can do a work in 20 days. Narendra is 25% more efficient. The number of days taken by Narendra is:',
+                        o: ['18 days', '15 days', '16 days', '10 days'], a: 2 },
+                    { q: '[CW 5] P is thrice as good a workman as Q and finishes a job in 60 days less. Working together, they can do it in:',
+                        o: ['30 days', '22 1/2 days', '90 days', '12 1/2 days'], a: 1 },
+                    { q: '[CW 6] P and Q can do a work in 18 and 24 days respectively. They worked together for 8 days and then P left. The remaining work was finished by Q in:',
+                        o: ['3 days', '5 1/5 days', '5 days', '5 1/3 days'], a: 3 },
+                    { q: '[CW 7] A and B can do a work in 12 days, B and C in 15 days, C and A in 20 days. A, B and C will complete the work together in:',
+                        o: ['14 days', '5 days', '10 days', '15 days'], a: 2 },
+                    { q: '[CW 8] A can do a work in 12 days. B can do it in 16 days. A started alone. After how many days should B join so that the work is finished in 9 days?',
+                        o: ['5 days', '8 days', '10 days', '15 days'], a: 0 },
+                    { q: '[CW 9] A can finish a work in 24 days, B in 9 days, C in 12 days. B and C start but leave after 3 days. The remaining work was done by A in:',
+                        o: ['10 days', '6 days', '5 days', '12 days'], a: 0 },
+                    { q: '[CW 10] Daku and Tamatar can do a work in 70 and 60 days respectively. They began together, but Daku leaves after some days and Tamatar finished the remaining in 47 days. After how many days did Daku leave?',
+                        o: ['4 days', '9 days', '3 days', '7 days'], a: 3 },
+                    { q: '[CW 11] Pawan and Raghav can do a work in 9 and 12 days respectively. If they work for a day alternatively, Pawan beginning, in how many days will the work be completed?',
+                        o: ['14 days', '10 1/4 days', '11 days', '10 1/5 days'], a: 1 },
+                    { q: '[CW 12] A can do a work in 10 days, B in 20 days. With help of C, they finished in 4 days. C alone can do the work in:',
+                        o: ['8 days', '4 days', '6 days', '10 days'], a: 3 },
+                    { q: '[CW 13] A and B undertake a work for Rs. 450. A can do it in 20 days, B in 40 days. With C, they finish in 8 days. How much should C be paid?',
+                        o: ['Rs. 120', 'Rs. 180', 'Rs. 60', 'Rs. 40'], a: 1 },
+                    { q: '[CW 14] Ajay and Vijay undertake a work for Rs. 480. Ajay alone can do it in 75 days, Vijay in 40 days. With Pradeep, they finish in 25 days. How much should Pradeep get?',
+                        o: ['Rs.40', 'Rs.70', 'Rs.20', 'Rs.50'], a: 2 },
+                    { q: '[CW 15] A man can do a work in 20 days and a woman in 15 days. If they work together for 5 days, the fraction of work left is:',
+                        o: ['7/12', '7/15', '5/12', '8/15'], a: 2 },
+                    { q: '[CW 16] A pipe can fill a bucket in 5 hours but due to a hole it takes 6 hours. How much time will it take to empty the bucket if full?',
+                        o: ['225 hrs', '30 hrs', '35 hrs', '40 hrs'], a: 1 },
+                    { q: '[CW 17] A and B are inlet pipes, C is outlet. A fills in 10h, B in 12h, C empties in 30h. All opened simultaneously, time to fill?',
+                        o: ['6 hrs', '6 hrs 20 mins', '6 hrs 40 mins', '40 mins'], a: 2 },
+                    { q: '[CW 18] A and B inlets, C outlet. A fills in 10h, B in 30h. All open takes 30 min extra than only A and B. Only C empties the tank in:',
+                        o: ['120 hrs', '30 hrs', '120 mins', '140 hrs'], a: 0 },
+                    { q: '[CW 19] P and Q can fill a cistern in 36 and 48 minutes respectively. Both opened together, after how many minutes should Q be turned off so that the cistern is filled in 24 minutes?',
+                        o: ['20 mins', '48 mins', '12 mins', '16 mins'], a: 3 },
+                    { q: '[CW 20] M and N can fill a cistern in 30 and 20 minutes respectively. They started together but M is turned off after a few minutes and N fills the rest in 5 minutes. After how many minutes was M turned off?',
+                        o: ['9 mins', '10 mins', '14 mins', '12 mins'], a: 0 },
+                    { q: '[CW 21] A,B,C fill a cistern in 12,16,20 minutes respectively. A opened first, after 2 min B opened, after 2 min from start of B, C opened. Find the time when the cistern will be full after opening of C?',
+                        o: ['3 21/47 mins', '4 1/2 mins', '3 9/16 mins', '4 5/12 mins'], a: 0 },
+                    { q: '[CW 22] A leak would empty a tank in 10 hours, a tap admits 4 litres/min and now it empties in 12 hours. The capacity of the tank is:',
+                        o: ['648 litres', '1440 litres', '1200 litres', '1800 litres'], a: 1 },
+                    { q: '[CW 23] A,B,C can fill a tank in 6 hours together. All opened for 2 hours, then C closed. Remaining filled by A and B in 7 hours. How much time will C take to fill the empty tank alone?',
+                        o: ['12 hrs', '7 hrs', '14 hrs', '10 hrs'], a: 2 },
+                    { q: '[CW 24] Efficiency of B is 2 times A, and C is 2 times B. All three fill a cistern in 5 hours. Find the time taken by A alone.',
+                        o: ['40 hrs', '30 hrs', '35 hrs', '50 hrs'], a: 2 },
+                    { q: '[CW 25] Taps A,B,C fill in 10,20,25 hrs. All opened, after 2 hrs C closed, after 4th hour B closed. Remaining work done by A alone. Find the percentage of work done by A.',
+                        o: ['70 %', '62 %', '80 %', '72 %'], a: 3 },
+                    { q: '[CW 26] 12 examiners work 16 hours a day to check 24000 answer sheets in 18 days. 24 examiners working 6 hours a day in 36 days would check how many?',
+                        o: ['32000', '28000', '36000', '42000'], a: 2 },
+                    { q: '[CW 27] A certain number of men can complete a work in 180 days. If there are 30 men less, it will take 20 days more. How many men were there originally?',
+                        o: ['300', '200', '600', '400'], a: 1 },
+                    { q: '[CW 28] 4 mat-weavers can weave 4 mats in 4 days. At the same rate, how many mats would be woven by 8 mat-weavers in 8 days?',
+                        o: ['4', '8', '12', '16'], a: 3 },
+                    { q: '[CW 29] 30 labourers working 7 hours a day can finish a work in 18 days. How many labourers working 6 hours a day can finish it in 30 days?',
+                        o: ['15', '21', '22', '25'], a: 1 },
+                    { q: '[CW 30] In a camp, there is a meal for 120 men or 200 children. If 150 children have taken the meal, how many men will be catered to with the remaining meal?',
+                        o: ['30', '20', '40', '50'], a: 0 },
+                    // Practice Q31-Q50
+                    { q: '[Prac 1] Suhan can do a work in 12 days and Simran in 36 days. With Rahul they can do the job in 8 days. So, Rahul alone can do the job in:',
+                        o: ['40 days', '84 days', '72 days', '60 days'], a: 2 },
+                    { q: '[Prac 2] A can do a work in 12 days. B is 60% more efficient than A. In how many days will B complete the work?',
+                        o: ['7 1/2 day', '14 days', '9 1/4 days', '10 1/4 days'], a: 0 },
+                    { q: '[Prac 3] A can plough a farm in the same time as B and C together. If A and B together do it in 20 days and C in 100 days, B alone could do it in:',
+                        o: ['50 days', '25 days', '75 days', '65 days'], a: 0 },
+                    { q: '[Prac 4] A and B can finish a work in T days. If A and B alone can do it in (T+3) and (T+12) days respectively, find T.',
+                        o: ['3 days', '6 days', '12 days', 'Cannot be determined'], a: 1 },
+                    { q: '[Prac 5] The number of days in which A and B together can finish a work is 12 days less than A alone and 27 days less than B alone. If A and B completed the work in 15 days with the help of C and got Rs 3000, what is the share of C?',
+                        o: ['Rs. 400', 'Rs. 600', 'Rs. 550', 'Rs. 500'], a: 3 },
+                    { q: '[Prac 6] A can complete a work in 36 days, B in 54 days, C in 72 days. All began together but A left 8 days before completion and B 12 days before. Only C worked up to the end. In how many days was the work completed?',
+                        o: ['24 days', '25 days', '27 days', '30 days'], a: 0 },
+                    { q: '[Prac 7] Ram is twice as efficient as Sunita and can finish a work in 25 days less than Sunita. Sunita can finish this work in:',
+                        o: ['45 days', '30 days', '90 days', '50 days'], a: 2 },
+                    { q: '[Prac 8] M did a work in 5 days, N did it in 9 days. Together they got Rs 4200. Find the share of N.',
+                        o: ['Rs. 2000', 'Rs. 1500', 'Rs. 1200', 'Rs. 1000'], a: 1 },
+                    { q: '[Prac 9] A and B alone can do a work in 8 and 18 days respectively. In how many days will the work be completed if they work on alternate days starting with B?',
+                        o: ['6 5/9 days', '6 2/9 days', '10 7/9 days', '10 9/7 days'], a: 2 },
+                    { q: '[Prac 10] A alone can complete a work in 21 days. If B is 40% more efficient than A, then in how many days A and B together can complete the work?',
+                        o: ['8 1/4 days', '8 3/4 days', '9 days', '10 3/4 days'], a: 1 },
+                    { q: '[Prac 11] Pipe A and B can fill a tank in 15 and 10 minutes respectively. Pipe C can empty it in 5 minutes. A and B are opened simultaneously and after 4 minutes C is also opened. In what time will the tank be emptied?',
+                        o: ['25 mins', '30 mins', '35 mins', '20 mins'], a: 2 },
+                    { q: '[Prac 12] Two pipes A and B can fill a cistern in 4 hours. Had they been opened separately, B would have taken 6 hours more than A. How much time will be taken by A to fill the cistern separately?',
+                        o: ['4 hrs', '6 hrs', '8 hrs', '10 hrs'], a: 1 },
+                    { q: '[Prac 13] Two pipes A and B can fill a tank in 24 and 32 minutes respectively. If both are opened simultaneously, after how much time should B be closed so that the tank is full in 18 minutes?',
+                        o: ['4 mins', '6 mins', '8 mins', '10 mins'], a: 2 },
+                    { q: '[Prac 14] Two pipes can fill a tank in 7 and 8 hours respectively. A leakage was found when both are opened simultaneously and due to it, it took 16 min more to fill. How much time will the leakage take to empty the full tank?',
+                        o: ['56 hrs', '58 hrs', '50 hrs', '112 hrs'], a: 0 },
+                    { q: '[Prac 15] Two pipes fill a tank in 20 and 24 minutes respectively and a waste pipe can empty 3 gallons per minute. All three working together can fill the tank in 15 min. The capacity of the tank is:',
+                        o: ['60 gallons', '120 gallons', '100 gallons', '180 gallons'], a: 1 },
+                    { q: '[Prac 16] A garrison of 500 men had provisions for 27 days. After 3 days a reinforcement of 300 men arrived. For how many more days will the remaining food last now?',
+                        o: ['15', '16', '17', '18'], a: 0 },
+                    { q: '[Prac 17] A certain number of men can finish a work in 100 days. If there were 10 men less, it would take 10 days more. How many men were there originally?',
+                        o: ['110', '70', '90', '100'], a: 0 },
+                    { q: '[Prac 18] A contractor undertook to do a work in 18 days. He employed a certain number of men but 12 were absent from the first day, so the rest could finish the work in 30 days. Find the number of men originally employed.',
+                        o: ['20', '25', '27', '30'], a: 2 },
+                    { q: '[Prac 19] 5 men or 8 women do equal amount of work in a day. A job requires 3 men and 5 women to finish it in 10 days. How many women are required to finish the job in 14 days?',
+                        o: ['5', '9', '7', '10'], a: 2 },
+                    { q: '[Prac 20] 3 pumps, working 4 hours a day, can empty a tank in 2 days. How many hours a day must 4 pumps work to empty the tank in one day?',
+                        o: ['7 hrs', '8 hrs', '6 hrs', '5 hrs'], a: 2 }
+                ]
+            },
+            // ---------- UNIT 2: PERMUTATION, COMBINATION & PROBABILITY ----------
+            {
+                name: 'Permutation, Combination & Probability',
+                short: 'Unit 2',
+                questions: [
+                    // CW 1-30
+                    { q: '[CW 1] How many ways can the letters of the word "ORANGE" be arranged?',
+                        o: ['120', '240', '60', '720'], a: 3 },
+                    { q: '[CW 2] In how many different ways can the letters of the word FORMULATE be arranged?',
+                        o: ['153420', '8100', '40320', '362880'], a: 3 },
+                    { q: '[CW 3] In how many different ways can the letters of the word RIDDLED be arranged?',
+                        o: ['840', '1680', '2520', '5040'], a: 1 },
+                    { q: '[CW 4] In how many different ways can the letters of the word BANANA be arranged?',
+                        o: ['60', '120', '360', '720'], a: 0 },
+                    { q: '[CW 5] In how many different ways can the letters of the word ALLAHABAD be arranged?',
+                        o: ['3780', '1890', '7560', '2520'], a: 2 },
+                    { q: '[CW 6] In how many different ways can the letters of the word AUCTION be arranged so that the vowels always come together?',
+                        o: ['144', '720', '288', '576'], a: 3 }, // answer d=576
+                    { q: '[CW 7] In how many different ways can the letters of the word SOFTWARE be arranged so that the vowels always come together?',
+                        o: ['4320', '1440', '13440', '360'], a: 0 },
+                    { q: '[CW 8] In how many ways can the letters of the word MATHEMATICS be arranged so that all the vowels always come together?',
+                        o: ['10080', '120960', '4989600', '20160'], a: 1 },
+                    { q: '[CW 9] In how many different ways can the letters of the word CAPITAL be arranged so that the consonants always come together?',
+                        o: ['286', '238', '288', '268'], a: 2 },
+                    { q: '[CW 10] In how many different ways can the letters of the word MACHINE be arranged so that the vowels occupy only the odd positions?',
+                        o: ['210', '576', '144', '1728'], a: 1 },
+                    { q: '[CW 11] Out of 5 men and 3 women, a committee of three members with 1 woman and 2 men is to be formed. In how many ways?',
+                        o: ['10', '20', '23', '30'], a: 3 },
+                    { q: '[CW 12] A committee of 5 members is to be formed out of 3 trainees, 4 professors and 6 research associates. How many ways if it should have 2 trainees and 3 research associates?',
+                        o: ['15', '45', '60', '9'], a: 2 },
+                    { q: '[CW 13] A committee of 5 members is to be formed out of 3 trainees, 4 professors and 6 research associates. How many ways if the committee should have 4 professors and 1 research associate OR all 3 trainees and 2 professors?',
+                        o: ['12', '13', '24', '52'], a: 0 },
+                    { q: '[CW 14] A box contains 2 white, 3 black and 4 red balls. In how many ways can 3 balls be drawn if at least 1 black ball is to be included?',
+                        o: ['32', '48', '64', '96'], a: 2 },
+                    { q: '[CW 15] A box contains 4 red, 8 green and 6 blue balls. In how many ways can 5 balls be chosen such that at least two balls are green?',
+                        o: ['6436', '6636', '6720', '6896'], a: 1 },
+                    { q: '[CW 16] Tickets numbered 1 to 20 are mixed up and a ticket is drawn. What is the probability that the ticket bears a number which is a multiple of 3?',
+                        o: ['3/10', '3/20', '2/5', '1/2'], a: 0 },
+                    { q: '[CW 17] In a lottery, there are 10 prizes and 25 blanks. A lottery is drawn at random. What is the probability of getting a prize?',
+                        o: ['2/7', '5/7', '1/7', '3/7'], a: 1 },
+                    { q: '[CW 18] From a pack of 52 cards, two cards are drawn together at random. What is the probability of both being kings?',
+                        o: ['1/15', '25/57', '35/256', '1/221'], a: 3 },
+                    { q: '[CW 19] Two cards are drawn together from a pack of 52 cards. The probability that one is a spade and one is a heart is:',
+                        o: ['3/20', '29/34', '47/100', '13/102'], a: 3 },
+                    { q: '[CW 20] Out of 17 applicants, 8 boys and 9 girls. Two persons are selected. Find the probability that at least one selected will be a girl.',
+                        o: ['25/34', '19/34', '21/34', '27/34'], a: 3 },
+                    { q: '[CW 21] A bag contains 5 red and 3 green balls. Another bag contains 4 red and 6 green balls. If one ball is drawn from each bag, find the probability that one ball is red and one is green.',
+                        o: ['19/20', '17/20', '21/40', '8/10'], a: 2 },
+                    { q: '[CW 22] A bag contains 21 toys numbered 1 to 21. A toy is drawn and then another without replacement. Find the probability that both toys will show even numbers.',
+                        o: ['5/21', '3/14', '6/22', '4/21'], a: 1 },
+                    { q: '[CW 23] Tickets numbered 1 to 30 are mixed up and a ticket is drawn. What is the probability that the ticket has a number which is a multiple of 3 or 5?',
+                        o: ['2/15', '7/15', '10/30', '7/30'], a: 1 },
+                    { q: '[CW 24] There are 5 green and 7 red balls. Two balls are selected one by one without replacement. Find the probability that first is green and second is red.',
+                        o: ['35/136', '35/132', '35/142', '35/149'], a: 1 },
+                    { q: '[CW 25] Two cards are drawn from a pack of 52 cards. Find the probability that both are diamonds or both are kings.',
+                        o: ['(13C2+4C2)/52C2', '(13C2+52C2)/4C2', '(4C2+52C2)/13C2', 'None'], a: 0 },
+                    { q: '[CW 26] If two dice are thrown simultaneously, find the probability that the sum is 6 or 7.',
+                        o: ['5/6', '7/36', '5/36', '11/36'], a: 3 },
+                    { q: '[CW 27] Two dice are thrown together. What is the probability that the sum of the numbers is divisible by 4?',
+                        o: ['2/9', '1/9', '1/4', '1/3'], a: 2 },
+                    { q: '[CW 28] Two dice are thrown together. What is the probability that the sum is even?',
+                        o: ['1/2', '1/4', '1', '1/6'], a: 0 },
+                    { q: '[CW 29] When 3 fair coins are tossed together, what is the probability of getting at least 2 tails?',
+                        o: ['1/2', '1/3', '1/4', '3/4'], a: 0 },
+                    { q: '[CW 30] A fair coin is tossed repeatedly. If head appears on the first four tosses, then the probability of appearance of tail on the fifth toss is:',
+                        o: ['1/7', '1/2', '3/7', '2/3'], a: 1 },
+                    // Practice Q31-Q50
+                    { q: '[Prac 1] In how many different ways can the letters of the word GAMBLE be arranged?',
+                        o: ['720', '120', '360', '420'], a: 0 },
+                    { q: '[Prac 2] In how many different ways can the letters of the word OFFICES be arranged?',
+                        o: ['2520', '5040', '1850', '1680'], a: 0 },
+                    { q: '[Prac 3] In how many different ways can the letters of the word PUNCTUAL be arranged?',
+                        o: ['64', '960', '20160', '40320'], a: 2 },
+                    { q: '[Prac 4] In how many different ways can the letters of the word LEADING be arranged so that the vowels always come together?',
+                        o: ['640', '360', '480', '720'], a: 3 },
+                    { q: '[Prac 5] In how many different ways can the letters of the word CORPORATION be arranged so that the vowels always come together?',
+                        o: ['1440', '2880', '550400', '5760'], a: 2 },
+                    { q: '[Prac 6] Out of 7 consonants and 4 vowels, how many words of 3 consonants and 2 vowels can be formed?',
+                        o: ['210', '25200', '21400', '1050'], a: 1 },
+                    { q: '[Prac 7] How many 3-digit numbers can be formed from digits 2,3,5,6,7,9 which are divisible by 5 and no digit repeated?',
+                        o: ['5', '10', '15', '20'], a: 3 },
+                    { q: '[Prac 8] In how many different ways can the letters of the word DETAIL be arranged so that vowels occupy only the odd positions?',
+                        o: ['32', '48', '36', '60'], a: 2 },
+                    { q: '[Prac 9] How many 4-letter words can be formed from the letters of LOGARITHMS without repetition?',
+                        o: ['400', '5040', '504', '2520'], a: 1 },
+                    { q: '[Prac 10] In how many different ways can the letters of the word REVIEW be arranged so that consonants always come together?',
+                        o: ['24', '12', '72', '27'], a: 2 },
+                    { q: '[Prac 11] From a group of 7 men and 6 women, five persons are to be selected so that at least 3 men are there. In how many ways?',
+                        o: ['564', '756', '735', '645'], a: 1 },
+                    { q: '[Prac 12] In how many ways can a committee of 5 men and 6 women be formed from 8 men and 10 women?',
+                        o: ['11760', '5040', '86400', '266'], a: 0 },
+                    { q: '[Prac 13] A group of 4 is to be formed from 8 men and 6 women with at least 1 woman. In how many ways?',
+                        o: ['931', '1001', '364', '728'], a: 0 },
+                    { q: '[Prac 14] Three unbiased coins are tossed. What is the probability of getting at most two heads?',
+                        o: ['2/8', '1/8', '3/4', '7/8'], a: 3 },
+                    { q: '[Prac 15] Three unbiased coins are tossed. What is the probability of getting at least 2 heads?',
+                        o: ['2/5', '1/4', '1/2', '3/2'], a: 2 },
+                    { q: '[Prac 16] Two dice are thrown. What is the probability that the product of the two numbers is even?',
+                        o: ['1/2', '3/4', '3/8', '5/16'], a: 1 },
+                    { q: '[Prac 17] An urn contains 6 red, 4 blue, 2 green and 3 yellow marbles. If two are drawn, what is the probability that both are red?',
+                        o: ['1/6', '1/7', '2/15', '2/5'], a: 1 },
+                    { q: '[Prac 18] A basket contains 6 blue, 2 red, 4 green and 3 yellow balls. If three are picked, what is probability that none is yellow?',
+                        o: ['3/455', '4/5', '44/91', '42/95'], a: 2 },
+                    { q: '[Prac 19] An urn contains 6 red, 4 blue, 2 green and 3 yellow marbles. If three are picked, probability that 2 are blue and 1 is yellow?',
+                        o: ['3/91', '1/5', '18/455', '7/15'], a: 2 },
+                    { q: '[Prac 20] An urn contains 2 red, 3 green and 2 blue balls. If 2 are drawn, find probability that no ball is blue.',
+                        o: ['5/7', '10/21', '2/7', '11/21'], a: 1 }
+                ]
+            },
+            // ---------- UNIT 3: SIMPLE & COMPOUND INTEREST ----------
+            {
+                name: 'Simple & Compound Interest',
+                short: 'Unit 3',
+                questions: [
+                    // CW 1-30
+                    { q: '[CW 1] What would be the annual interest accrued on Rs. 10,000 at 4% per annum simple interest?',
+                        o: ['200', '300', '400', '500'], a: 2 },
+                    { q: '[CW 2] A sum amounts to Rs. 28,000 in 2 years at 20% simple interest per annum. Find the sum.',
+                        o: ['16,000', '18,000', '20,000', '22,000'], a: 2 },
+                    { q: '[CW 3] A person pays Rs. 8000 as amount on a sum of Rs. 6000 borrowed for 3 years. What is the rate of interest?',
+                        o: ['10%', '11.11%', '12%', '15%'], a: 1 },
+                    { q: '[CW 4] A man borrowed at 6% for first 2 years, 9% for next 3 years, 14% beyond 5 years. He pays total interest Rs. 22,800 at end of 9 years. Find the sum.',
+                        o: ['20,000', '22,000', '24,000', '26,000'], a: 2 },
+                    { q: '[CW 5] At what annual rate of interest will a sum be thrice in 10 years?',
+                        o: ['10%', '15%', '20%', '25%'], a: 2 },
+                    { q: '[CW 6] The SI on a sum in 5 years at 12% is Rs. 400 less than the SI in 7 years at 10%. Find the sum.',
+                        o: ['3,000', '3,500', '4,000', '4,500'], a: 2 },
+                    { q: '[CW 7] A sum of Rs. 1000 was lent to two people at 5% and 8%. If SI after one year is Rs. 62, find the sum lent at each rate.',
+                        o: ['500,500', '600,400', '700,300', '400,600'], a: 1 },
+                    { q: '[CW 8] Calculate the SI on a loan of Rs. 2000 for 2 years at 6% per year.',
+                        o: ['240', '250', '300', '400'], a: 0 },
+                    { q: '[CW 9] John takes a loan of Rs. 15,000 at 4.5% SI for 5 years. How much will he pay in interest?',
+                        o: ['2,750', '3,000', '3,375', '3,750'], a: 2 },
+                    { q: '[CW 10] A certain amount earns SI of Rs. 1750 after 7 years. Had the interest been 2% more, how much more interest would it have earned?',
+                        o: ['Rs. 35', 'Rs. 350', 'Rs. 245', 'Can\'t be found'], a: 3 },
+                    { q: '[CW 11] The SI on a sum will be Rs. 200 after 5 years. In next 5 years, principal is tripled. What will be the total interest at the end of 10th year?',
+                        o: ['Rs.650', 'Rs.850', 'Rs.800', 'Can\'t be found'], a: 2 },
+                    { q: '[CW 12] A sum becomes 9 times in 20 years. Find 10 times the rate of interest.',
+                        o: ['350%', '45%', '400%', '250%'], a: 2 },
+                    { q: '[CW 13] According to a new plan, SI rate is 8% for first 2 years, 10% for next 3, 6% beyond 5. The SI for 8 years is Rs. 12,800. Find the sum.',
+                        o: ['Rs.24000', 'Rs.16000', 'Rs.15000', 'Rs.1350'], a: 1 },
+                    { q: '[CW 14] A sum of Rs.1550 was lent at 5% and 8% SI. Total interest after 3 years was Rs. 300. Find the ratio of money lent at 5% to 8%.',
+                        o: ['5:8', '8:5', '16:15', '31:6'], a: 2 },
+                    { q: '[CW 15] Namrata deposited Rs. 8,000 which amounted to Rs. 9200 after 3 years at SI. Had the interest been 2% more, she would get?',
+                        o: ['9480', '9580', '9660', '9680'], a: 3 },
+                    { q: '[CW 16] Find CI when Principal = 6000, Rate = 10%, Time = 2 years.',
+                        o: ['1200', '1250', '1260', '1300'], a: 2 },
+                    { q: '[CW 17] What will be the CI on 8000 in two years at 2% per annum?',
+                        o: ['300', '312', '323', '336'], a: 2 },
+                    { q: '[CW 18] A sum at CI amounts to eight times itself in 3 years. In how many years will it be 512 times itself?',
+                        o: ['28 Years', '24 Years', '9 Years', '16 Years'], a: 2 },
+                    { q: '[CW 19] Find CI on Rs. 2000 at 4% per annum for 1.5 years, compounded half-yearly.',
+                        o: ['Rs. 118', 'Rs. 120', 'Rs. 122', 'Rs. 125'], a: 3 },
+                    { q: '[CW 20] Irfan borrows Rs. 64000 at 5% CI. He repays at end of first year and balance Rs. 35700 at end of second year. What did he repay in first year?',
+                        o: ['Rs.34000', 'Rs.37200', 'Rs.36400', 'Rs.33200'], a: 3 },
+                    { q: '[CW 21] If CI on Rs. 15,000 in two years is Rs. 2,496, what is the rate of interest p.c.p.a.?',
+                        o: ['8%', '10%', '6%', 'None'], a: 0 },
+                    { q: '[CW 22] What is the CI on Rs. 15000 at 20% per annum in two years, compounded half-yearly?',
+                        o: ['6196.5', '6916.5', '4641.5', '6961.5'], a: 3 },
+                    { q: '[CW 23] A sum is borrowed and paid back in two annual installments of Rs. 1764 each, allowing 5% CI. What was the sum borrowed?',
+                        o: ['Rs.4000', 'Rs.3340', 'Rs.3000', 'Rs.3280'], a: 3 },
+                    { q: '[CW 24] CI on Rs. 5000 for 3 years at 8%, 10% and 12% for successive years will be:',
+                        o: ['1325.6', '1652.8', '1734.9', '1263.8'], a: 1 },
+                    { q: '[CW 25] A lent to B at 6% and C at 10%, overall interest at 8%. In what ratio did he lend to B and C?',
+                        o: ['1:2', '2:1', '1:1', '2:3'], a: 2 },
+                    { q: '[CW 26] An amount of Rs. X at 20% CI for 3 years becomes Y. What is Y:X?',
+                        o: ['3:1', '36:25', '216:125', '125:216'], a: 2 },
+                    { q: '[CW 27] On what sum will the difference between SI and CI for 2 years at 5% be Rs. 63?',
+                        o: ['Rs.25,200', 'Rs.24,800', 'Rs.25,500', 'Rs.24,600'], a: 0 },
+                    { q: '[CW 28] The SI on a sum for 3 years at 8% is half the CI on Rs. 8000 for 2 years at 10%. Find the sum placed on SI.',
+                        o: ['Rs.3500', 'Rs.3800', 'Rs.4000', 'Rs.3600'], a: 0 },
+                    { q: '[CW 29] What will be the CI on Rs. 14000 at 10% per annum in two years, compounded half-yearly?',
+                        o: ['Rs.2586.2075', 'Rs.3017.0875', 'Rs.2386.8075', 'Rs.4186.075'], a: 1 },
+                    { q: '[CW 30] There is 90% increase in an amount in 9 years at SI. What will be the CI of Rs. 15000 after 4 years at the same rate?',
+                        o: ['4533', '6962', '5497', '6218'], a: 1 },
+                    // Practice Q31-Q50
+                    { q: '[Prac 1] Pooja borrowed at 6% for 3 years, 9% for next 5, 13% beyond 8. She pays Rs. 8160 at end of 11 years. How much did she borrow?',
+                        o: ['Rs. 8,000', 'Rs. 8,500', 'Rs. 9,300', 'Rs. 10,240'], a: 0 },
+                    { q: '[Prac 2] A sum amounts to Rs. 12900 and Rs. 14250 at end of 4th and 5th year at SI. The rate is?',
+                        o: ['10%', '12%', '18%', '20%'], a: 2 },
+                    { q: '[Prac 3] At a certain SI rate, a sum doubles in 10 years. It will become treble in?',
+                        o: ['15 years', '18 years', '20 years', '30 years'], a: 2 },
+                    { q: '[Prac 4] Mr. Taneja lends part of Rs. 20,000 at 8% and remaining at 4/3% SI. His total income after a year is Rs. 800. Find sum lent at 8%.',
+                        o: ['Rs. 8000', 'Rs. 18000', 'None', 'Rs. 4000'], a: 0 },
+                    { q: '[Prac 5] Rajat lends Rs. 20,000. Gives Rs. 10,000 to first at 15% SI. Wants 20% profit on whole. Rate for remaining sum?',
+                        o: ['12%', '16%', '20%', '25%'], a: 3 },
+                    { q: '[Prac 6] The SI on a sum will be Rs. 500 after 10 years. If principal is made four times after 5 years, what will be the total interest at the end of tenth year?',
+                        o: ['Rs. 650', 'Rs. 975', 'Rs. 1250', 'Rs. 1500'], a: 2 },
+                    { q: '[Prac 7] In how many years will Rs. 12680 amount to Rs. 35504 at 15% SI?',
+                        o: ['15 years', '13 years', '12 years', '11 years'], a: 2 },
+                    { q: '[Prac 8] Salary Rs. 60000, deposits x% at 13% SI. Accumulated after 3 years is Rs. 29190. Find x.',
+                        o: ['40', '35', '45', '50'], a: 1 },
+                    { q: '[Prac 9] Arnab deposits Rs. 14500 at 9% SI. Interest obtained is deposited at 12% SI for 5 years. Find total SI earned.',
+                        o: ['Rs. 5248', 'Rs. 3856', 'Rs. 4176', 'Rs. 4462'], a: 2 },
+                    { q: '[Prac 10] Rate for first 2 years 3%, next 3 years 8%, beyond 5 years 10%. Man withdraws Rs. 5320 after 6 years. Find sum deposited.',
+                        o: ['Rs. 3800', 'Rs. 4320', 'Rs. 2380', 'Rs. 3380'], a: 0 },
+                    { q: '[Prac 11] A sum of Rs. 8584 is to be paid in 3 equal annual instalments at 14% CI. How much is each instalment?',
+                        o: ['Rs. 3700', 'Rs. 5400', 'Rs. 4500', 'Rs. 5500'], a: 0 },
+                    { q: '[Prac 12] Anjana lent Rs. 7000 for 3 years and Rs. 5000 for 5 years at same SI. She received Rs. 5520 as interest. Find the rate.',
+                        o: ['10%', '21%', '12%', '15%'], a: 2 },
+                    { q: '[Prac 13] CI on Rs. 7500 in 2 years when successive rates are 8% and 10% respectively:',
+                        o: ['Rs. 1410', 'Rs. 7510', 'Rs. 1497', 'Rs. 1401'], a: 0 },
+                    { q: '[Prac 14] How much will Rs. 40000 amount to at 15% CI if the SI for same period and rate is Rs. 12000?',
+                        o: ['Rs. 68400', 'Rs. 65200', 'Rs. 56000', 'Rs. 52900'], a: 3 },
+                    { q: '[Prac 15] If CI on a sum for 2 years is Rs. 636 at 12% p.a. Find double the sum.',
+                        o: ['Rs. 4500', 'Rs. 2500', 'Rs. 3000', 'Rs. 5000'], a: 3 },
+                    { q: '[Prac 16] A sum fetches SI of Rs. 6000 at 5% in 6 years. What would be the CI at same rate and principal in 2 years?',
+                        o: ['Rs. 2500', 'Rs. 2125', 'Rs. 2050', 'Rs. 2325'], a: 2 },
+                    { q: '[Prac 17] A sum of Rs. 8584 is to be paid in 3 equal annual instalments at 14% CI. How much is each instalment?',
+                        o: ['Rs. 3700', 'Rs. 5400', 'Rs. 4500', 'Rs. 5500'], a: 0 },
+                    { q: '[Prac 18] How much will Rs. 40000 amount to at 15% CI if SI for same is Rs. 12000?',
+                        o: ['Rs. 68400', 'Rs. 65200', 'Rs. 56000', 'Rs. 52900'], a: 3 },
+                    { q: '[Prac 19] Minimum complete years required so that sum at 20% CI will be more than double.',
+                        o: ['1 Year', '2 Years', '3 Years', '4 Years'], a: 3 },
+                    { q: '[Prac 20] A sum at CI amounts to four times itself in 2 years. In how many years will it be 16 times itself?',
+                        o: ['18 Years', '27 Years', '4 Years', '6 Years'], a: 2 }
+                ]
+            },
+            // ---------- UNIT 4: LOGICAL REASONING (Syllogism, Clocks, Calendar) ----------
+            {
+                name: 'Logical Reasoning',
+                short: 'Unit 4',
+                questions: [
+                    // CW 1-30
+                    { q: '[CW 1] Statement: No animal is a dog; Some monkeys are animals; All cats are dogs. Conclusion: I) Some animals are monkeys; II) No cat is an animal.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 2 },
+                    { q: '[CW 2] Statement: Some papers are pens; All the pencils are pens. Conclusion: I) Some pens are pencils; II) Some pens are papers.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 2 },
+                    { q: '[CW 3] Statement: Some dogs are bats; Some bats are cats. Conclusion: I) Some dogs are cats; II) Some cats are dogs.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 4 },
+                    { q: '[CW 4] Statement: No apple is orange; All oranges are fruits. Conclusion: I) No apple is a fruit; II) Some fruits are not apples.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 1 },
+                    { q: '[CW 5] Statement: All mangoes are sweet; Some mangoes are yellow. Conclusion: I) All yellow mangoes are sweet; II) Some sweet things are yellow.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 2 },
+                    { q: '[CW 6] Statement: No circle is a square; Some squares are rectangles. Conclusion: I) No circle is a rectangle; II) Some rectangles are not circles.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 1 },
+                    { q: '[CW 7] Statement: No day is a week; Some months are; No week is a year. (Incomplete, but conclusion follows)',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 1 },
+                    { q: '[CW 8] Statement: Some girls are young; No young is a woman. Conclusion: I) Some women are not girls; II) All women being girls is a possibility.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 1 },
+                    { q: '[CW 9] Statement: Some biscuits are nuts; All nuts are tea; Some tea is coffee. Conclusion: I) Some tea are biscuits; II) All coffee being nuts is a possibility.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 2 },
+                    { q: '[CW 10] Statement: All folders are books; Some books are files. Conclusion: I) All files being folders is a possibility; II) All books being files is a possibility.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 2 },
+                    { q: '[CW 11] The angle between the minute hand and hour hand at 4:20 is?',
+                        o: ['0°', '10°', '12°', '17°'], a: 1 },
+                    { q: '[CW 12] At 3:40, the angle between hour and minute hand is?',
+                        o: ['100°', '90°', '120°', '130°'], a: 3 },
+                    { q: '[CW 13] At what time between 7 and 8 will the hands be in the same straight line but not together?',
+                        o: ['5 5/11 past 7', '5 3/11 past 7', '5 min past 7', '5 2/11 past 7'], a: 0 },
+                    { q: '[CW 14] At what time between 9 and 10 will the hands be together?',
+                        o: ['50 min past 9', '48 2/11 past 9', '49 1/11 past 9', '49 2/11 past 9'], a: 2 },
+                    { q: '[CW 15] The reflex angle between the hands at 10:25 is?',
+                        o: ['162.5°', '197.5°', '185.5°', '312.5°'], a: 1 },
+                    { q: '[CW 16] At what time between 2 and 3 will the hands be in the same straight line but not together?',
+                        o: ['43 7/11 past 2', '43 5/11 past 2', '42 7/11 past 2', '47 2/11 past 2'], a: 0 },
+                    { q: '[CW 17] At what time between 3 and 4 will the hands be at right angle?',
+                        o: ['32 7/11 past 3', '35 8/11 past 3', '32 8/11 past 3', '31 8/11 past 3'], a: 2 },
+                    { q: '[CW 18] At what time between 7 and 8 will the hands be at right angle?',
+                        o: ['20 9/11 past 7', '21 8/11 past 7', '21 9/11 past 7', '54 6/11 past 7'], a: 3 },
+                    { q: '[CW 19] An accurate clock shows 8 a.m. Through how many degrees will the hour hand rotate till 2 p.m.?',
+                        o: ['140°', '154°', '167°', '180°'], a: 3 },
+                    { q: '[CW 20] A clock set right at 5 a.m. loses 16 min in 24 hours. What is true time when clock indicates 10 p.m. on 4th day?',
+                        o: ['9 AM', '11 PM', '2 AM', '3 PM'], a: 1 },
+                    { q: '[CW 21] It was Sunday on Jan 1, 2006. What was the day on Jan 1, 2010?',
+                        o: ['Sunday', 'Saturday', 'Friday', 'Wednesday'], a: 2 },
+                    { q: '[CW 22] What was the day on 17th June, 1998?',
+                        o: ['Sunday', 'Saturday', 'Friday', 'Wednesday'], a: 3 },
+                    { q: '[CW 23] Today is Monday. After 61 days, it will be?',
+                        o: ['Sunday', 'Saturday', 'Friday', 'Wednesday'], a: 1 },
+                    { q: '[CW 24] If 6th March, 2005 is Monday, what was the day on 6th March, 2004?',
+                        o: ['Sunday', 'Saturday', 'Friday', 'Wednesday'], a: 0 },
+                    { q: '[CW 25] Today is Tuesday. After 1 year and 68 days it will be?',
+                        o: ['Sunday', 'Saturday', 'Monday', 'Wednesday'], a: 2 },
+                    { q: '[CW 26] The year next to 1986 having the same calendar as 1986 was?',
+                        o: ['1987', '1990', '1997', '2000'], a: 2 },
+                    { q: '[CW 27] What day of the week will it be on 26th January 2028?',
+                        o: ['Sunday', 'Saturday', 'Friday', 'Wednesday'], a: 3 },
+                    { q: '[CW 28] If 1st January 2000 was a Saturday, what day was 1st January 2001?',
+                        o: ['Sunday', 'Saturday', 'Friday', 'Wednesday'], a: 0 },
+                    { q: '[CW 29] If 1st March 1600 was a Wednesday, what day was 28th February 1700?',
+                        o: ['Monday', 'Saturday', 'Thursday', 'Wednesday'], a: 2 },
+                    { q: '[CW 30] How many times did 29th February occur between 1st Jan 1800 and 31st Dec 2000?',
+                        o: ['21', '48', '52', '28'], a: 1 },
+                    // Practice Q31-Q50
+                    { q: '[Prac 1] Statement: No bird is a fish; Some fishes are animals; All animals are birds. Conclusion: I) Some birds are fishes; II) No animal is a fish.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 1 },
+                    { q: '[Prac 2] Statement: Some chairs are tables; All tables are desks. Conclusion: I) Some desks are chairs; II) All chairs are desks.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 0 },
+                    { q: '[Prac 3] Statement: Some teachers are students; Some students are players. Conclusion: I) Some teachers are players; II) Some players are teachers.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 4 },
+                    { q: '[Prac 4] Statement: All cars are vehicles; Some cars are electric. Conclusion: I) All electric cars are vehicles; II) Some vehicles are electric.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 2 },
+                    { q: '[Prac 5] Statement: No metal is wood; Some woods are plastic. Conclusion: I) Some plastics are not metals; II) No plastic is metal.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 0 },
+                    { q: '[Prac 6] Statement: Some boys are intelligent; No intelligent is lazy. Conclusion: I) Some boys are not lazy; II) All boys being lazy is a possibility.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 0 },
+                    { q: '[Prac 7] Statement: All laptops are devices; Some devices are costly. Conclusion: I) All costly devices being laptops is a possibility; II) All laptops being costly is a possibility.',
+                        o: ['Only I', 'Only II', 'Both', 'Either', 'Neither'], a: 2 },
+                    { q: '[Prac 8] At 2:40, the angle between the hands is?',
+                        o: ['80°', '100°', '120°', '140°'], a: 2 },
+                    { q: '[Prac 9] At what time between 4 and 5 will the hands be in the same straight line but not together?',
+                        o: ['32 8/11 past 4', '38 2/11 past 4', '38 7/11 past 4', '39 5/11 past 4'], a: 2 },
+                    { q: '[Prac 10] The reflex angle between the hands at 7:20 is?',
+                        o: ['170°', '190°', '210°', '230°'], a: 2 },
+                    { q: '[Prac 11] At what time between 1 and 2 will the hands be in the same straight line but not together?',
+                        o: ['38 2/11 past 1', '38 7/11 past 1', '39 5/11 past 1', '40 6/11 past 1'], a: 1 },
+                    { q: '[Prac 12] At what time between 9 and 10 will the hands be at right angle?',
+                        o: ['16 4/11 past 9', '16 5/11 past 9', '17 4/11 past 9', '17 5/11 past 9'], a: 0 },
+                    { q: '[Prac 13] An accurate clock shows 6 a.m. Through how many degrees will the hour hand rotate till 9 p.m.?',
+                        o: ['405°', '420°', '450°', '480°'], a: 2 },
+                    { q: '[Prac 14] A clock set right at 6 a.m. gains 10 min in 24 hours. True time when clock shows 8 p.m. on 3rd day?',
+                        o: ['7:35 pm', '7:45 pm', '8:10 pm', '8:25 pm'], a: 1 },
+                    { q: '[Prac 15] What was the day on 26th January, 1950?',
+                        o: ['Sunday', 'Monday', 'Thursday', 'Saturday'], a: 2 },
+                    { q: '[Prac 16] Today is Wednesday. After 95 days, it will be?',
+                        o: ['Sunday', 'Monday', 'Friday', 'Saturday'], a: 3 },
+                    { q: '[Prac 17] If 15th August, 2010 was Sunday, what was the day on 15th August, 2009?',
+                        o: ['Sunday', 'Monday', 'Friday', 'Saturday'], a: 3 },
+                    { q: '[Prac 18] The year next to 1994 having the same calendar as 1994 was?',
+                        o: ['2005', '1998', '2007', '1995'], a: 0 },
+                    { q: '[Prac 19] What day of the week will it be on 15th August, 2026?',
+                        o: ['Saturday', 'Monday', 'Friday', 'Sunday'], a: 0 },
+                    { q: '[Prac 20] If 1st March 1800 was a Saturday, what day was 27th February 1900?',
+                        o: ['Sunday', 'Thursday', 'Friday', 'Saturday'], a: 1 }
+                ]
+            },
+            // ---------- UNIT 5: VERBAL ABILITY (Tenses, Subject-Verb, Error) ----------
+            {
+                name: 'Verbal Ability',
+                short: 'Unit 5',
+                questions: [
+                    // CW 1-30
+                    { q: '[CW 1] Water ____ at 100 degrees Celsius. (simple present)',
+                        o: ['boil', 'boils', 'boiled', 'is boiling'], a: 1 },
+                    { q: '[CW 2] The train ____ at 6 p.m. (simple present - schedule)',
+                        o: ['arrive', 'arrives', 'arrived', 'is arriving'], a: 1 },
+                    { q: '[CW 3] Simbha the dog ____ her tail. (present continuous)',
+                        o: ['wag', 'wags', 'is wagging', 'was wagging'], a: 2 },
+                    { q: '[CW 4] We ____ dinner at a restaurant tonight. (present continuous - future plan)',
+                        o: ['have', 'are having', 'had', 'will have'], a: 1 },
+                    { q: '[CW 5] I ____ my friend on Friday. (present continuous - future plan - negative)',
+                        o: ['don\'t meet', 'am not meeting', 'didn\'t meet', 'won\'t meet'], a: 1 },
+                    { q: '[CW 6] She ____ her keys. (present perfect)',
+                        o: ['lost', 'has lost', 'had lost', 'is losing'], a: 1 },
+                    { q: '[CW 7] I ____ three cups of tea today. (present perfect)',
+                        o: ['had', 'have', 'have had', 'had had'], a: 2 },
+                    { q: '[CW 8] I ____ English for the past two days. (present perfect continuous)',
+                        o: ['study', 'studied', 'have been studying', 'am studying'], a: 2 },
+                    { q: '[CW 9] They ____ at the gym recently. (present perfect continuous - negative)',
+                        o: ['didn\'t work out', 'haven\'t been working out', 'aren\'t working out', 'won\'t work out'],
+                    a: 1 },
+                    { q: '[CW 10] We ____ to the beach last summer. (simple past)',
+                        o: ['go', 'went', 'have gone', 'were going'], a: 1 },
+                    { q: '[CW 11] She ____ the piano every morning.',
+                        o: ['play', 'plays', 'playing', 'played'], a: 1 },
+                    { q: '[CW 12] The children ____ playing in the park.',
+                        o: ['is', 'are', 'was', 'be'], a: 1 },
+                    { q: '[CW 13] My brother ____ to read novels.',
+                        o: ['like', 'likes', 'liking', 'liked'], a: 1 },
+                    { q: '[CW 14] The dog ____ the cat quickly.',
+                        o: ['chase', 'chases', 'chasing', 'chased'], a: 1 },
+                    { q: '[CW 15] The number of applicants ____ increasing every year.',
+                        o: ['are', 'is', 'were', 'have'], a: 1 },
+                    { q: '[CW 16] A number of students ____ applied for the internship.',
+                        o: ['has', 'is', 'have', 'was'], a: 2 },
+                    { q: '[CW 17] The data ____ collected by the researchers reliable.',
+                        o: ['is', 'are', 'has', 'were'], a: 0 },
+                    { q: '[CW 18] The list of selected candidates ____ on the notice board.',
+                        o: ['are', 'is', 'have', 'were'], a: 1 },
+                    { q: '[CW 19] They ____ finished their homework.',
+                        o: ['has', 'have', 'having', 'had'], a: 1 },
+                    { q: '[CW 20] Ten kilometres ____ a long distance to run every day.',
+                        o: ['are', 'is', 'were', 'have'], a: 1 },
+                    { q: '[CW 21] Error: She (A) usually (B) go (C) to office (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 2 },
+                    { q: '[CW 22] Error: He bought (A) a (B) useful (C) umbrella (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 1 },
+                    { q: '[CW 23] Error: They (A) have (B) finished (C) the work yesterday (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 3 },
+                    { q: '[CW 24] Error: The list of items (A) are (B) on the table (C) now (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 1 },
+                    { q: '[CW 25] Error: She is (A) an (B) honest (C) person (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 1 },
+                    { q: '[CW 26] Error: I (A) am (B) knowing (C) the answer (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 2 },
+                    { q: '[CW 27] Error: Neither of the boys (A) were (B) present (C) yesterday (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 1 },
+                    { q: '[CW 28] Error: She wants to become (A) a (B) engineer (C) in future (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 3 },
+                    { q: '[CW 29] Error: By the time we arrived, the train (A) already (B) left (C) the station (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 2 },
+                    { q: '[CW 30] Error: The quality of the products (A) have (B) improved (C) greatly (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 1 },
+                    // Practice Q31-Q50
+                    { q: '[Prac 1] At 10 a.m. yesterday, they ____ tennis. (past continuous)',
+                        o: ['play', 'played', 'were playing', 'had played'], a: 2 },
+                    { q: '[Prac 2] They ____ to the movies before the rain started. (past perfect)',
+                        o: ['went', 'were going', 'had gone', 'have gone'], a: 2 },
+                    { q: '[Prac 3] She ____ for hours before the rescue boat arrived. (past perfect continuous)',
+                        o: ['swam', 'was swimming', 'had been swimming', 'has been swimming'], a: 2 },
+                    { q: '[Prac 4] It ____ a Tuesday on Diwali this year. (simple future)',
+                        o: ['is', 'was', 'will be', 'has been'], a: 2 },
+                    { q: '[Prac 5] I ____ at this time tomorrow. (future continuous)',
+                        o: ['study', 'will study', 'will be studying', 'will have studied'], a: 2 },
+                    { q: '[Prac 6] Come over by 10 a.m.; I ____ my room by then. (future perfect)',
+                        o: ['clean', 'will clean', 'will have cleaned', 'am cleaning'], a: 2 },
+                    { q: '[Prac 7] She ____ at this school for twenty years when she retires. (future perfect continuous)',
+                        o: ['will teach', 'will be teaching', 'will have taught', 'will have been teaching'], a: 3 },
+                    { q: '[Prac 8] The engineer, along with his team members, ____ attending the conference.',
+                        o: ['are', 'have', 'is', 'were'], a: 2 },
+                    { q: '[Prac 9] There ____ many challenges in the design process.',
+                        o: ['is', 'are', 'was', 'has'], a: 1 },
+                    { q: '[Prac 10] The quality of the parts ____ not up to the mark.',
+                        o: ['were', 'are', 'is', 'have'], a: 2 },
+                    { q: '[Prac 11] Several of the machines ____ been serviced recently.',
+                        o: ['has', 'have', 'is', 'was'], a: 1 },
+                    { q: '[Prac 12] The dog ____ the cat quickly.',
+                        o: ['chase', 'chases', 'chasing', 'chased'], a: 1 },
+                    { q: '[Prac 13] The manager, along with his assistants, ____ reviewing the report.',
+                        o: ['are', 'were', 'is', 'have'], a: 2 },
+                    { q: '[Prac 14] Each of the students ____ submitted the assignment on time.',
+                        o: ['have', 'are', 'has', 'were'], a: 2 },
+                    { q: '[Prac 15] Error: He is (A) an (B) European (C) citizen (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 1 },
+                    { q: '[Prac 16] Error: She (A) was (B) write (C) the exam when I called (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 2 },
+                    { q: '[Prac 17] Error: One of my friends (A) live (B) near my house (C) now (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 1 },
+                    { q: '[Prac 18] Error: He gave me (A) an (B) one-rupee (C) coin (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 1 },
+                    { q: '[Prac 19] Error: She (A) will (B) completes (C) the work tomorrow (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 2 },
+                    { q: '[Prac 20] Error: A number of students (A) is (B) waiting (C) outside (D)',
+                        o: ['A', 'B', 'C', 'D'], a: 1 }
+                ]
+            }
+        ];
+
+        // ============================================================
+        // APP STATE & RENDER LOGIC (unchanged, works for any length)
+        // ============================================================
+        let currentUnit = 0;
+        let selections = {};
+        let submitted = false;
+
+        const container = document.getElementById('questionsContainer');
+        const unitBtns = document.querySelectorAll('.unit-btn');
+        const unitLabel = document.getElementById('unitLabel');
+        const qCount = document.getElementById('qCount');
+        const progressFill = document.getElementById('progressFill');
+        const progressText = document.getElementById('progressText');
+        const submitBtn = document.getElementById('submitBtn');
+        const retryBtn = document.getElementById('retryBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const scoreCard = document.getElementById('scoreCard');
+        const scoreNum = document.getElementById('scoreNum');
+        const scoreTotal = document.getElementById('scoreTotal');
+        const scoreMsg = document.getElementById('scoreMsg');
+        const correctCount = document.getElementById('correctCount');
+        const wrongCount = document.getElementById('wrongCount');
+        const percentScore = document.getElementById('percentScore');
+        const statusMsg = document.getElementById('statusMsg');
+
+        function render() {
+            const unit = UNITS[currentUnit];
+            const qs = unit.questions;
+            const total = qs.length;
+
+            unitLabel.textContent = `${unit.short} — ${unit.name}`;
+            qCount.textContent = `${total} Questions`;
+
+            let html = '';
+            qs.forEach((q, idx) => {
+                const selected = selections[idx] !== undefined ? selections[idx] : -1;
+                const isSubmitted = submitted;
+                const isCorrect = isSubmitted && selected === q.a;
+                const isWrong = isSubmitted && selected !== -1 && selected !== q.a;
+                const showAnswer = isSubmitted;
+
+                let blockClass = 'question-block';
+                if (isSubmitted) {
+                    if (isCorrect) blockClass += ' correct';
+                    else if (isWrong) blockClass += ' wrong';
+                }
+
+                html += `<div class="${blockClass}" data-q="${idx}">`;
+                html += `<div class="q-header"><span class="q-num">Q${idx+1}</span><span class="q-text">${q.q}</span></div>`;
+                html += `<div class="options">`;
+                const letters = ['a', 'b', 'c', 'd', 'e'];
+                q.o.forEach((opt, optIdx) => {
+                    let optClass = 'opt-label';
+                    const isSelected = selected === optIdx;
+                    if (isSelected) optClass += ' selected';
+                    if (isSubmitted) {
+                        if (optIdx === q.a) optClass += ' correct-answer';
+                        else if (isSelected && optIdx !== q.a) optClass += ' wrong-answer';
+                        optClass += ' disabled';
+                    }
+                    const checked = isSelected ? 'checked' : '';
+                    const disabled = isSubmitted ? 'disabled' : '';
+                    html += `<label class="${optClass}">`;
+                    html +=
+                        `<input type="radio" name="q${idx}" value="${optIdx}" ${checked} ${disabled}>`;
+                    html += `<span class="opt-letter">${letters[optIdx] || ''}.</span>`;
+                    html += `<span>${opt}</span>`;
+                    html += `</label>`;
+                });
+                html += `</div>`;
+                if (showAnswer) {
+                    const isAnsCorrect = selected === q.a;
+                    const revealClass = isAnsCorrect ? 'correct' : 'wrong';
+                    const letter = letters[q.a] || '';
+                    html += `<div class="answer-reveal show ${revealClass}">`;
+                    if (isAnsCorrect) {
+                        html += `✅ Correct! Answer: ${letter}) ${q.o[q.a]}`;
+                    } else {
+                        const selectedLetter = selected !== -1 ? letters[selected] : '—';
+                        const selectedText = selected !== -1 ? q.o[selected] : 'none';
+                        html += `❌ Wrong. Your answer: ${selectedLetter}) ${selectedText}<br>`;
+                        html += `✅ Correct answer: ${letter}) ${q.o[q.a]}`;
+                    }
+                    html += `</div>`;
+                }
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+
+            const answered = Object.keys(selections).filter(k => selections[k] !== undefined).length;
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+            progressFill.style.width = `${pct}%`;
+            progressText.textContent = `${answered}/${total}`;
+
+            if (submitted) {
+                let correct = 0,
+                    wrong = 0;
+                qs.forEach((q, idx) => {
+                    const sel = selections[idx];
+                    if (sel !== undefined && sel === q.a) correct++;
+                    else if (sel !== undefined && sel !== q.a) wrong++;
+                });
+                const score = correct;
+                const totalQ = qs.length;
+                const pctScore = totalQ > 0 ? Math.round((score / totalQ) * 100) : 0;
+                scoreNum.textContent = score;
+                scoreTotal.textContent = totalQ;
+                correctCount.textContent = correct;
+                wrongCount.textContent = wrong;
+                percentScore.textContent = `${pctScore}%`;
+                if (pctScore === 100) scoreMsg.textContent = '🌟 Perfect! Excellent work!';
+                else if (pctScore >= 80) scoreMsg.textContent = '👏 Great job! Keep it up!';
+                else if (pctScore >= 60) scoreMsg.textContent = '📖 Good effort! Review the ones you missed.';
+                else if (pctScore >= 40) scoreMsg.textContent = '💪 Keep practising! You\'ll improve.';
+                else scoreMsg.textContent = '📚 Review the material and try again.';
+                scoreCard.classList.add('show');
+                submitBtn.textContent = '✅ Re-check';
+                retryBtn.classList.remove('hidden');
+                statusMsg.textContent = 'Answers checked. Scroll to review.';
+            } else {
+                scoreCard.classList.remove('show');
+                submitBtn.textContent = '✅ Check Answers';
+                retryBtn.classList.add('hidden');
+                const remaining = total - answered;
+                if (remaining === 0) statusMsg.textContent = 'All questions answered! Click "Check Answers".';
+                else statusMsg.textContent = `📝 ${remaining} question${remaining > 1 ? 's' : ''} remaining.`;
+            }
+
+            document.querySelectorAll('.question-block input[type="radio"]').forEach(input => {
+                input.addEventListener('change', function(e) {
+                    if (submitted) return;
+                    const block = this.closest('.question-block');
+                    const idx = parseInt(block.dataset.q);
+                    const val = parseInt(this.value);
+                    selections[idx] = val;
+                    render();
+                });
+            });
+        }
+
+        // Unit switching
+        unitBtns.forEach((btn, idx) => {
+            btn.addEventListener('click', function() {
+                if (submitted && !confirm('Switching unit will reset your progress. Continue?')) return;
+                currentUnit = idx;
+                unitBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                selections = {};
+                submitted = false;
+                render();
+            });
+        });
+
+        // Submit
+        submitBtn.addEventListener('click', function() {
+            const unit = UNITS[currentUnit];
+            const total = unit.questions.length;
+            const answered = Object.keys(selections).filter(k => selections[k] !== undefined).length;
+            if (answered < total) {
+                if (!confirm(`You answered ${answered} out of ${total}. Submit anyway?`)) return;
+            }
+            submitted = true;
+            render();
+            setTimeout(() => {
+                scoreCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 200);
+        });
+
+        retryBtn.addEventListener('click', function() {
+            selections = {};
+            submitted = false;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        resetBtn.addEventListener('click', function() {
+            if (submitted || Object.keys(selections).length > 0) {
+                if (!confirm('Reset all answers for this unit?')) return;
+            }
+            selections = {};
+            submitted = false;
+            render();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        render();
+        console.log('📚 24SDP49 Full Practice loaded (50 Qs/Unit).');
+    </script>
+</body>
+</html>
